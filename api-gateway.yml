@@ -1,0 +1,12 @@
+server:
+  port: 8080
+
+spring:
+  cloud:
+    gateway:
+      mvc:
+        routes:
+          - id: auth-user-service
+            uri: lb://AUTH-USER-SERVICE
+            predicates:
+              - Path=/api/auth/**
