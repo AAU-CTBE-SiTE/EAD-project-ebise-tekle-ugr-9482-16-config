@@ -7,11 +7,12 @@ spring:
       server:
         webmvc:
           routes:
-            - id: business-service
-            - uri: lb://AUTH-USER-SERVICE
-              predicates:
-                - Path=/api/businesses/**
             - id: auth-user-service
               uri: lb://AUTH-USER-SERVICE
               predicates:
                 - Path=/api/auth/**
+
+            - id: business-service
+              uri: lb://AUTH-USER-SERVICE
+              predicates:
+                - Path=/api/businesses/**
