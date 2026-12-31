@@ -16,3 +16,8 @@ spring:
               uri: lb://AUTH-USER-SERVICE
               predicates:
                 - Path=/api/businesses/**
+
+            - id: appointment-service
+              uri: lb://APPOINTMENT-SERVICE
+              predicates:
+                - Path=/api/appointment/**
