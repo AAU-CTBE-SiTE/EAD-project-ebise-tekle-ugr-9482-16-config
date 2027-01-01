@@ -17,6 +17,11 @@ spring:
               predicates:
                 - Path=/api/businesses/**
 
+            - id: invitation-service
+              uri: lb://AUTH-USER-SERVICE
+              predicates:
+                - Path=/api/invitations/**
+
             - id: appointment-service
               uri: lb://APPOINTMENT-SERVICE
               predicates:
